@@ -1,0 +1,8 @@
+The guitar and bass recordings in this folder come from the FluidR3_GM soundfont
+(Frank Wen), pre-rendered to MP3 by the midi-js-soundfonts project
+(https://github.com/gleitz/midi-js-soundfonts).
+
+FluidR3_GM is released under the Creative Commons Attribution 3.0 licence:
+https://creativecommons.org/licenses/by/3.0/
+You may use and redistribute them (including commercially) as long as you credit the
+author, which Tetra does in its README and Settings screen.

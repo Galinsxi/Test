@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<title>Tetra</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="stage">
+  <div id="device">
+    <div id="screen">
+      <div id="app">
+
+        <!-- ============ PLAY VIEW ============ -->
+        <aside id="strip">
+          <button id="scaleChip" class="chip" aria-label="Scale">
+            <span id="scRoot">C</span><span id="scName">Major</span>
+          </button>
+
+          <div id="stripMid">
+            <div id="ladder" aria-label="Scale position"></div>
+            <div id="shiftCol">
+              <button id="btnUp" class="shift" aria-label="Shift up">
+                <svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>
+              </button>
+              <div id="winLabel"><span id="winNum">1</span><span id="winOf">/3</span></div>
+              <button id="btnDown" class="shift" aria-label="Shift down">
+                <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="harmRow">
+            <button id="btnHarm" aria-label="Play mode">
+              <svg viewBox="0 0 24 24"><circle cx="8" cy="17" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="8" cy="7" r="2.6"/></svg>
+              <span>Harm</span><b id="harmN">3</b>
+            </button>
+            <button id="btnHarmSet" class="icon sm" aria-label="Mode settings">
+              <svg viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>
+            </button>
+          </div>
+
+          <div id="gbRow"><button id="btnGb" aria-label="Zhoorm"><span>Zhoorm</span></button></div>
+
+          <div id="stripFoot">
+            <button id="btnSettings" class="icon" aria-label="Settings">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            </button>
+            <div id="instLabel">Glass</div>
+          </div>
+        </aside>
+
+        <div id="playCol">
+          <header id="topbar">
+            <canvas id="eq" width="120" height="30" aria-label="Live spectrum"></canvas>
+            <div id="bars">
+              <button id="barPrev" class="barArrow" aria-label="Previous bar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div id="barPrevChip" class="barChip prev"></div>
+              <div id="barCurChip" class="barChip cur"><i class="fill"></i><span></span></div>
+              <button id="barNext" class="barArrow" aria-label="Next bar or add a bar"></button>
+            </div>
+            <div id="transport">
+              <button id="btnPlay" aria-label="Play or stop the bar"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
+              <button id="btnRec" aria-label="Record"><i></i></button>
+              <button id="btnOvr" class="tg" aria-label="Record on top of what is already there">OVR</button>
+              <button id="btnKeep" class="tg" aria-label="Keep each recording as its own take (hold to browse)">KEEP</button>
+              <button id="btnLock" class="tg" aria-label="Drum pad pitch lock" hidden><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+            </div>
+            <div id="bpmBox">
+              <button id="bpmDn" aria-label="Slower">−</button>
+              <button id="bpmVal" aria-label="Tempo"><b>120</b><small>BPM</small></button>
+              <button id="bpmUp" aria-label="Faster">+</button>
+            </div>
+          </header>
+          <main id="padZone">
+            <canvas id="pads"></canvas>
+            <div id="arpBadge" hidden>ARP</div>
+          </main>
+        </div>
+
+        <!-- popup used by the top bar (add a bar, set the tempo) -->
+        <div id="popup" class="popup" hidden><div class="card" id="popupCard"></div></div>
+
+        <!-- ============ SCALE EDITOR ============ -->
+        <section id="scaleView" class="overlay" hidden>
+          <header class="ov-head">
+            <button class="back" data-close aria-label="Back">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <input id="scaleNameInput" maxlength="24" spellcheck="false" aria-label="Scale name">
+            <div class="seg" id="pianoMode">
+              <button data-mode="play">Play</button>
+              <button data-mode="select" class="on">Select</button>
+            </div>
+            <div class="tr">
+              <button id="trDown" aria-label="Transpose down">−</button>
+              <span>key</span>
+              <button id="trUp" aria-label="Transpose up">+</button>
+            </div>
+            <button id="saveScale" class="ghost">Save</button>
+            <button id="useScale" class="primary">Use</button>
+          </header>
+          <div id="presetRow"></div>
+          <div id="scaleInfo"></div>
+          <div id="piano"></div>
+        </section>
+
+        <!-- ============ SETTINGS ============ -->
+        <section id="settingsView" class="overlay" hidden>
+          <nav id="tabs">
+            <button class="back" data-close aria-label="Back">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button data-tab="sound" class="on">Sound</button>
+            <button data-tab="fx">Effects</button>
+            <button data-tab="arp">Arp</button>
+            <button data-tab="mode">Mode</button>
+            <button data-tab="play">Play</button>
+          </nav>
+          <div id="tabBody"></div>
+        </section>
+
+        <div id="rotate"><div>Turn your phone sideways</div></div>
+      </div>
+    </div>
+  </div>
+  <div id="legend" hidden></div>
+</div>
+
+<script src="js/theory.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/harmony.js"></script>
+<script src="js/play.js"></script>
+<script src="js/drumpad.js"></script>
+<script src="js/pads.js"></script>
+<script src="js/strip.js"></script>
+<script src="js/scale-editor.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/keys.js"></script>
+<script src="js/rec.js"></script>
+<script src="js/topbar.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "appId": "com.glenn.tetra",
+  "appName": "Tetra",
+  "webDir": "www",
+  "backgroundColor": "#05060a",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#05060a" }
+}
